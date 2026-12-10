@@ -20,7 +20,8 @@
 
   /* ---------- stage ---------- */
   .deck { position: fixed; inset: 0; display: grid; place-items: center; }
-  .stage { position: relative; width: 1600px; height: 900px; flex: none; transform-origin: center center; }
+  /* centred by its own midpoint, so it stays centred even when the window is smaller than 1600×900 */
+  .stage { position: absolute; left: 50%; top: 50%; width: 1600px; height: 900px; transform-origin: center center; transform: translate(-50%, -50%); }
   .slide { position: absolute; inset: 0; overflow: hidden; padding: 84px 104px 90px; background: var(--bg);
            opacity: 0; visibility: hidden; transition: opacity .45s ease, visibility 0s linear .45s; }
   .slide.active { opacity: 1; visibility: visible; transition: opacity .45s ease; }
@@ -264,7 +265,7 @@
   @media print {
     html, body { height: auto; overflow: visible; background: var(--bg); }
     .deck { position: static; display: block; }
-    .stage { width: 1600px; height: auto; transform: none !important; }
+    .stage { position: static; left: auto; top: auto; width: 1600px; height: auto; transform: none !important; }
     .slide { position: relative; width: 1600px; height: 900px; opacity: 1 !important; visibility: visible !important; break-after: page; page-break-after: always; }
     .r, .slide .r { opacity: 1 !important; transform: none !important; animation: none !important; }
     .controls, .progress, .nav-zone { display: none !important; }
@@ -773,7 +774,7 @@
   }
   function fit() {
     const k = Math.min(innerWidth / 1600, innerHeight / 900);
-    document.getElementById("stage").style.transform = `scale(${k})`;
+    document.getElementById("stage").style.transform = `translate(-50%, -50%) scale(${k})`;
   }
   function toggleFull() {
     if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen();
