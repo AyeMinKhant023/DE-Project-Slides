@@ -275,6 +275,10 @@
 
 
 
+  .inst { display: flex; align-items: center; gap: 22px; margin-bottom: 26px; }
+  .inst .psu { height: 92px; width: auto; }
+  .inst .coc { height: 62px; width: auto; }
+  .inst-sep { width: 1px; height: 56px; background: var(--line-2); }
   /* ---------- slide 3: the three problems, one card at a time, each with a looping diagram ---------- */
   .prob .cards { grid-template-columns: 1fr 1fr 1fr; transition: grid-template-columns .7s cubic-bezier(.6,.05,.3,1); }
   .prob[data-step="1"] .cards { grid-template-columns: 2.1fr .7fr .7fr; }
@@ -514,6 +518,7 @@
     <circle class="pkt" r="6" fill="#34d399"><animateMotion dur="9s" repeatCount="indefinite" path="M320 135 A185 185 0 1 0 320.1 135"/></circle>
   </svg>
   <div class="title-wrap">
+    <div class="inst r"><img class="psu" src="logos/psu-emblem.svg" alt="Prince of Songkla University"><span class="inst-sep"></span><img class="coc" src="logos/coc-white.png" alt="College of Computing"></div>
     <div class="kicker r">Final presentation &middot; 977-401 Digital Engineering Project II</div>
     <h1 class="r">Automated Cloud <span class="grad">Security</span></h1>
     <p class="lead r" style="margin-top:26px">A multi-tier AWS system that blocks attacks at the edge, heals itself, and proves it with live tests.</p>
