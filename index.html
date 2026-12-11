@@ -221,22 +221,22 @@
   .pod .lbls span { position: absolute; left: 0; top: 0; font-size: 19px; font-weight: 650; }
   .pod .restarts { margin-top: 10px; font-family: var(--mono); font-size: 16px; color: var(--faint); }
   .slide.active .pod.cyc { animation: podcyc 7s infinite; }
-  .slide.active .pod.cyc .l1 { animation: l1 7s infinite; }
-  .slide.active .pod.cyc .l2 { animation: l2 7s infinite; }
-  .slide.active .pod.cyc .l3 { animation: l3 7s infinite; }
-  .slide.active .pod.cyc .r0 { animation: r0 7s infinite; }
-  .slide.active .pod.cyc .r1 { animation: r1 7s infinite; }
+  .slide.active .pod.cyc .l1 { animation: l1 7s steps(1) infinite; opacity: 1; }
+  .slide.active .pod.cyc .l2 { animation: l2 7s steps(1) infinite; opacity: 1; }
+  .slide.active .pod.cyc .l3 { animation: l3 7s steps(1) infinite; opacity: 1; }
+  .slide.active .pod.cyc .r0 { animation: r0 7s steps(1) infinite; opacity: 1; }
+  .slide.active .pod.cyc .r1 { animation: r1 7s steps(1) infinite; opacity: 1; }
   .pod .l2, .pod .l3, .pod .r1 { opacity: 0; }
   .pod .l1 { color: #6ee7b7; } .pod .l2 { color: #fca5a5; } .pod .l3 { color: #fde68a; }
   @keyframes podcyc { 0%,28% { border-color: rgba(52,211,153,.6); background: rgba(52,211,153,.07); }
                       32%,55% { border-color: #f87171; background: rgba(248,113,113,.16); }
                       58%,74% { border-color: #fbbf24; background: rgba(251,191,36,.1); }
                       78%,100% { border-color: rgba(52,211,153,.6); background: rgba(52,211,153,.07); } }
-  @keyframes l1 { 0%,28% { opacity: 1; } 30%,76% { opacity: 0; } 78%,100% { opacity: 1; } }
-  @keyframes l2 { 0%,30% { opacity: 0; } 32%,55% { opacity: 1; } 57%,100% { opacity: 0; } }
-  @keyframes l3 { 0%,56% { opacity: 0; } 58%,75% { opacity: 1; } 77%,100% { opacity: 0; } }
-  @keyframes r0 { 0%,56% { opacity: 1; } 58%,100% { opacity: 0; } }
-  @keyframes r1 { 0%,56% { opacity: 0; } 58%,100% { opacity: 1; } }
+  @keyframes l1 { 0%,28% { visibility: visible; } 30%,76% { visibility: hidden; } 78%,100% { visibility: visible; } }
+  @keyframes l2 { 0%,30% { visibility: hidden; } 32%,55% { visibility: visible; } 57%,100% { visibility: hidden; } }
+  @keyframes l3 { 0%,56% { visibility: hidden; } 58%,75% { visibility: visible; } 77%,100% { visibility: hidden; } }
+  @keyframes r0 { 0%,56% { visibility: visible; } 58%,100% { visibility: hidden; } }
+  @keyframes r1 { 0%,56% { visibility: hidden; } 58%,100% { visibility: visible; } }
   .desired { margin-top: 18px; display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-radius: 14px; background: #141c30; border: 1px solid var(--line); font-size: 19px; }
   .desired b { font-family: var(--mono); color: var(--accent); }
 
@@ -274,11 +274,106 @@
   .col-h { font-size: 17px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); margin-bottom: 4px; }
 
 
+
+  /* ---------- slide 3: the three problems, one card at a time, each with a looping diagram ---------- */
+  .prob .cards { grid-template-columns: 1fr 1fr 1fr; transition: grid-template-columns .7s cubic-bezier(.6,.05,.3,1); }
+  .prob[data-step="1"] .cards { grid-template-columns: 2.1fr .7fr .7fr; }
+  .prob[data-step="2"] .cards { grid-template-columns: .7fr 2.1fr .7fr; }
+  .prob[data-step="3"] .cards { grid-template-columns: .7fr .7fr 2.1fr; }
+  .prob .card { transition: filter .5s ease, border-color .5s ease, box-shadow .5s ease, padding .5s ease; overflow: hidden; }
+  .prob .viz { display: none; }
+  .prob[data-step="1"] .card:not(.c1), .prob[data-step="2"] .card:not(.c2), .prob[data-step="3"] .card:not(.c3) { filter: opacity(.4) saturate(.5); padding: 34px 26px; }
+  .prob[data-step="1"] .card:not(.c1) p, .prob[data-step="2"] .card:not(.c2) p, .prob[data-step="3"] .card:not(.c3) p { display: none; }
+  .prob[data-step="1"] .card:not(.c1) h3, .prob[data-step="2"] .card:not(.c2) h3, .prob[data-step="3"] .card:not(.c3) h3 { font-size: 25px; }
+  .prob[data-step="1"] .c1, .prob[data-step="2"] .c2, .prob[data-step="3"] .c3 { border-color: rgba(248,113,113,.65); box-shadow: 0 0 70px rgba(248,113,113,.16); padding: 28px 34px; }
+  .prob[data-step="1"] .c1 h3, .prob[data-step="2"] .c2 h3, .prob[data-step="3"] .c3 h3 { margin: 14px 0 8px; }
+  .prob[data-step="1"] .c1 p, .prob[data-step="2"] .c2 p, .prob[data-step="3"] .c3 p { font-size: 21px; }
+  .prob[data-step="1"] .c1 .viz, .prob[data-step="2"] .c2 .viz, .prob[data-step="3"] .c3 .viz { display: block; margin-top: 14px; animation: vizin .6s .25s both; }
+  @keyframes vizin { from { opacity: 0; transform: translateY(14px); } }
+  .vz { width: 100%; height: 250px; display: block; overflow: visible; }
+  .vz .vl { fill: #c3cbd9; font-size: 16px; font-weight: 650; } .vz .vl.small { font-size: 14px; fill: #8b97ab; font-weight: 600; } .vz .red { fill: #fca5a5; }
+  .vz .vline { stroke: rgba(148,163,184,.35); stroke-width: 2.5; fill: none; } .vz .vline.red { stroke: rgba(248,113,113,.55); }
+  .vz .dashmv { stroke-dasharray: 8 7; animation: dashmove 1s linear infinite; }
+  .vz .down, .vz .gone, .vz .hit, .vz .leak, .vz .allow { font-weight: 800; font-size: 16px; letter-spacing: .04em; }
+  .vz .down, .vz .gone, .vz .hit, .vz .leak { fill: #f87171; } .vz .allow { fill: #34d399; font-size: 15px; }
+  .vz .port { fill: #6aa8ff; font: 800 22px var(--mono); } .vz .pkt { font: 700 15px var(--mono); }
+  /* 1 · zone outage + scanning (6 s loop) */
+  .z1 .d-ok { animation: z1ok 6s infinite; }
+  @keyframes z1ok { 0% { transform: translateX(0); opacity: 1; } 15% { transform: translateX(180px); opacity: 1; } 16%,19% { transform: translateX(180px); opacity: 0; } 20% { transform: translateX(0); opacity: 1; } 35% { transform: translateX(180px); opacity: 1; } 36%,100% { transform: translateX(180px); opacity: 0; } }
+  .z1 .d-fail { animation: z1fail 6s infinite; }
+  @keyframes z1fail { 0%,47% { transform: translateX(0); opacity: 0; } 48% { opacity: 1; transform: translateX(0); } 58% { transform: translateX(110px); opacity: 1; } 62%,100% { transform: translateX(110px); opacity: 0; } }
+  .z1 .gone { animation: z1gone 6s steps(1) infinite; visibility: hidden; } @keyframes z1gone { 0% { visibility: hidden; } 58% { visibility: visible; } 85% { visibility: hidden; } }
+  .z1 .down { animation: z1gone2 6s steps(1) infinite; visibility: hidden; } @keyframes z1gone2 { 0% { visibility: hidden; } 44% { visibility: visible; } 85% { visibility: hidden; } }
+  .z1 .zone { animation: z1zone 6s infinite; }
+  @keyframes z1zone { 0%,43% { stroke: #9aa6ba; fill: rgba(0,0,0,0); } 45%,84% { stroke: #f87171; fill: rgba(248,113,113,.1); } 86%,100% { stroke: #9aa6ba; fill: rgba(0,0,0,0); } }
+  .z1 .ec2off { animation: z1gone2 6s steps(1) infinite; visibility: hidden; }
+  .z1 .d-scan { animation: z1scan 1.5s linear infinite; } @keyframes z1scan { 0% { transform: translateX(0); opacity: 0; } 10% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateX(-138px); opacity: 0; } }
+  /* 2 · the security group lets SQL injection through (6 s loop) */
+  .z2 .pk { transform: translate(150px,100px); opacity: 0; }
+  .z2 .pk-ok { animation: z2ok 6s infinite; }
+  @keyframes z2ok { 0% { transform: translate(150px,100px); opacity: 0; } 3% { opacity: 1; } 28% { transform: translate(500px,100px); opacity: 1; } 31%,100% { transform: translate(500px,100px); opacity: 0; } }
+  .z2 .pk-bad { animation: z2bad 6s infinite; }
+  @keyframes z2bad { 0%,36% { transform: translate(170px,100px); opacity: 0; } 39% { opacity: 1; } 66% { transform: translate(480px,100px); opacity: 1; } 69%,100% { transform: translate(480px,100px); opacity: 0; } }
+  .z2 .allow { animation: z2allow 6s steps(1) infinite; visibility: hidden; } @keyframes z2allow { 0% { visibility: hidden; } 9% { visibility: visible; } 19% { visibility: hidden; } 47% { visibility: visible; } 59% { visibility: hidden; } }
+  .z2 .hit { animation: z2hit 6s steps(1) infinite; visibility: hidden; } @keyframes z2hit { 0% { visibility: hidden; } 68% { visibility: visible; } 95% { visibility: hidden; } }
+  .z2 .app .nb { animation: z2app 6s infinite; } @keyframes z2app { 0%,67% { fill: rgba(52,211,153,.1); stroke: #34d399; } 69%,94% { fill: rgba(248,113,113,.3); stroke: #f87171; } 96%,100% { fill: rgba(52,211,153,.1); stroke: #34d399; } }
+  /* 3 · data rows leak out through the NAT route (3 s loop, staggered) */
+  .z3 .row { animation: z3row 3s linear infinite; opacity: 0; } .z3 .r2 { animation-delay: 1s; } .z3 .r3 { animation-delay: 2s; }
+  @keyframes z3row { 0% { transform: translate(196px,128px); opacity: 0; } 8% { opacity: 1; } 90% { opacity: 1; } 100% { transform: translate(556px,128px); opacity: 0; } }
+  .z3 .leak { animation: z3leak 1.5s ease-in-out infinite; } @keyframes z3leak { 50% { opacity: .35; } }
+
+  /* ---------- phase 6: traffic from the load balancer, rerouted while pod B is down ---------- */
+  .lbflow { position: relative; height: 96px; margin-bottom: 4px; }
+  .lbflow .lb { position: absolute; left: 50%; top: 0; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 7px 16px; border-radius: 999px; background: #141c30; border: 1px solid rgba(106,168,255,.5); color: var(--accent); font-size: 16px; font-weight: 700; z-index: 2; }
+  .lbflow .lb .i { width: 18px; height: 18px; }
+  .lbflow .bus { position: absolute; left: 25%; right: 25%; top: 36px; height: 2px; background: rgba(148,163,184,.3); }
+  .lbflow .track { position: absolute; top: 36px; bottom: 0; width: 2px; background: rgba(148,163,184,.3); }
+  .lbflow .ta { left: 25%; } .lbflow .tb { left: 75%; }
+  .lbflow .track i { position: absolute; left: -5px; top: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 10px var(--ok); opacity: 0; }
+  .slide.active .lbflow .track i { animation: drop 1.1s linear infinite; }
+  .slide.active .lbflow .track i:nth-child(2) { animation-delay: .55s; }
+  .slide.active .lbflow .ta i.x { animation: dropx 7s linear infinite; }
+  .slide.active .lbflow .ta i.x + i.x { animation-delay: .28s; }
+  @keyframes drop { 0% { transform: translateY(0); opacity: 0; } 15%,85% { opacity: 1; } 100% { transform: translateY(54px); opacity: 0; } }
+  @keyframes dropx { 0%,30% { opacity: 0; transform: translateY(0); } 31%,76% { opacity: 1; } 32%,35%,38%,41%,44%,47%,50%,53%,56%,59%,62%,65%,68%,71%,74% { transform: translateY(0); } 33.5%,36.5%,39.5%,42.5%,45.5%,48.5%,51.5%,54.5%,57.5%,60.5%,63.5%,66.5%,69.5%,72.5%,75.5% { transform: translateY(54px); } 77%,100% { opacity: 0; } }
+  .slide.active .lbflow .tb { animation: tbgate 7s infinite; }
+  @keyframes tbgate { 0%,28% { background: rgba(148,163,184,.3); } 30%,76% { background: rgba(248,113,113,.6); } 78%,100% { background: rgba(148,163,184,.3); } }
+  .slide.active .lbflow .tb i { animation: drop 1.1s linear infinite, tbdots 7s steps(1) infinite; }
+  .slide.active .lbflow .tb i:nth-child(2) { animation-delay: .55s, 0s; }
+  @keyframes tbdots { 0% { visibility: visible; } 29% { visibility: hidden; } 78% { visibility: visible; } }
+  /* ---------- phase 7: live rule counter + an orb that runs down the chain ---------- */
+  .wafc { display: flex; align-items: center; gap: 14px; padding: 12px 18px; margin-bottom: 14px; border-radius: 16px; background: #141c30; border: 1px solid var(--line); font-size: 19px; color: var(--muted); }
+  .wafc .ic { width: 42px; height: 42px; } .wafc .ic svg { width: 22px; height: 22px; }
+  .wafc .cnt { margin-left: auto; position: relative; width: 90px; height: 30px; font: 800 24px var(--mono); }
+  .wafc .cnt b { position: absolute; right: 0; top: 0; }
+  .wafc .n3 { color: var(--ok); } .wafc .n2 { color: var(--bad); visibility: hidden; }
+  .slide.active .wafc .n3 { animation: n3 8s steps(1) infinite; } .slide.active .wafc .n2 { animation: n2 8s steps(1) infinite; }
+  .slide.active .wafc { animation: wafc 8s infinite; }
+  @keyframes n3 { 0% { visibility: visible; } 6% { visibility: hidden; } 61% { visibility: visible; } }
+  @keyframes n2 { 0% { visibility: hidden; } 6% { visibility: visible; } 61% { visibility: hidden; } }
+  @keyframes wafc { 0%,5% { border-color: var(--line); } 6%,60% { border-color: rgba(248,113,113,.6); } 61%,75% { border-color: rgba(52,211,153,.6); } 80%,100% { border-color: var(--line); } }
+  .loop-steps { position: relative; }
+  .loop-steps .orb { position: absolute; left: -9px; top: 40px; width: 16px; height: 16px; border-radius: 50%; background: #fbbf24; box-shadow: 0 0 16px #fbbf24, 0 0 4px #fff; opacity: 0; z-index: 3; }
+  .slide.active .loop-steps .orb { animation: orb 8s infinite; }
+  @keyframes orb { 0%,5% { top: 40px; opacity: 0; } 6% { top: 40px; opacity: 1; } 60% { top: calc(100% - 52px); opacity: 1; background: #fbbf24; } 62% { top: calc(100% - 52px); background: #34d399; box-shadow: 0 0 22px #34d399; opacity: 1; } 72%,100% { top: calc(100% - 52px); opacity: 0; } }
+  /* ---------- phase 8: users and attackers at the same time, with a crash in the middle (6 s) ---------- */
+  .chaos { height: 170px; margin-bottom: 12px; }
+  .chaos .g, .chaos .b { opacity: 0; }
+  .slide.active .chaos .g { animation: gflow 2.1s linear infinite; } .slide.active .chaos .g2 { animation-delay: .7s; } .slide.active .chaos .g3 { animation-delay: 1.4s; }
+  @keyframes gflow { 0% { transform: translate(90px,32px); opacity: 0; } 8% { opacity: 1; } 45% { transform: translate(280px,78px); } 92% { opacity: 1; } 100% { transform: translate(540px,78px); opacity: 0; } }
+  .slide.active .chaos .b { animation: bflow 1.6s ease-in infinite; } .slide.active .chaos .b2 { animation-delay: .8s; }
+  @keyframes bflow { 0% { transform: translate(90px,124px) scale(1); opacity: 0; } 10% { opacity: 1; } 78% { transform: translate(276px,80px) scale(1); opacity: 1; } 90% { transform: translate(280px,78px) scale(2.4); opacity: 0; } 100% { opacity: 0; } }
+  .chaos .crash { fill: #fbbf24; font-weight: 800; font-size: 15px; visibility: hidden; }
+  .slide.active .chaos .crash { animation: crashT 6s steps(1) infinite; } .slide.active .chaos .pods .nb { animation: crashP 6s infinite; }
+  @keyframes crashT { 0% { visibility: hidden; } 45% { visibility: visible; } 67% { visibility: hidden; } }
+  @keyframes crashP { 0%,44% { stroke: #34d399; fill: rgba(52,211,153,.1); } 46%,66% { stroke: #fbbf24; fill: rgba(251,191,36,.22); } 68%,100% { stroke: #34d399; fill: rgba(52,211,153,.1); } }
+  .slide.active .bars i { animation: grow 1s cubic-bezier(.2,.7,.2,1) both, live 6s ease-in-out infinite; animation-delay: calc(var(--b) * 120ms + 700ms), calc(var(--b) * 120ms + 1.7s); }
+  @keyframes live { 0%,40%,75%,100% { scale: 1 1; } 50%,62% { scale: 1 1.35; } }
   /* ---------- architecture: 3D tier walk-through (steps on slide 5) ---------- */
   .slide .dia { transition: transform 1s cubic-bezier(.6,.05,.3,1), opacity .8s ease; transform-origin: 50% 45%; }
   .slide[data-step="1"] .dia, .slide[data-step="2"] .dia, .slide[data-step="3"] .dia { transform: perspective(1800px) rotateX(62deg) rotateZ(-34deg) scale(.62); opacity: 0; }
-  .slide[data-steps] > .kicker, .slide[data-steps] > h2 { transition: filter .5s ease; }
-  .slide[data-step="1"] > .kicker, .slide[data-step="1"] > h2, .slide[data-step="2"] > .kicker, .slide[data-step="2"] > h2, .slide[data-step="3"] > .kicker, .slide[data-step="3"] > h2 { filter: opacity(0); }
+  .arch[data-steps] > .kicker, .arch[data-steps] > h2 { transition: filter .5s ease; }
+  .arch[data-step="1"] > .kicker, .arch[data-step="1"] > h2, .arch[data-step="2"] > .kicker, .arch[data-step="2"] > h2, .arch[data-step="3"] > .kicker, .arch[data-step="3"] > h2 { filter: opacity(0); }
   .t3 { position: absolute; inset: 0; pointer-events: none; }
   .t3 svg.i { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
   .t3 .scene { position: absolute; left: 60px; top: 150px; width: 820px; height: 700px; perspective: 2200px; perspective-origin: 50% 30%;
@@ -447,20 +542,61 @@
 </section>
 
 <!-- ======================= 3 · PROBLEM ======================= -->
-<section class="slide" data-title="Recap: the problem">
+<section class="slide prob" data-title="Recap: the problem" data-steps="3" data-step="0">
   <div class="kicker r">Recap &middot; Where we started</div>
   <h2 class="r">Project I worked, but it was not secure</h2>
   <p class="lead r">A security review of my Project I cloud setup found three weaknesses.</p>
-  <div class="cards fill" style="grid-template-columns:repeat(3,1fr);">
-    <div class="card r"><div class="ic red"><svg><use href="#i-zones"/></svg></div>
+  <div class="cards fill">
+    <div class="card c1 r"><div class="ic red"><svg><use href="#i-zones"/></svg></div>
       <h3>One server, one zone, public IP</h3>
-      <p>A single EC2 instance in us-east-1a. If that zone fails, the site is gone, and anyone on the internet can scan it directly.</p></div>
-    <div class="card r"><div class="ic red"><svg><use href="#i-eye-off"/></svg></div>
+      <p>A single EC2 instance in us-east-1a. If that zone fails, the site is gone, and anyone on the internet can scan it directly.</p>
+      <div class="viz"><svg viewBox="0 0 680 230" class="vz z1">
+  <path d="M120 100 H300" class="vline"/><path d="M420 100 H560" class="vline red"/>
+  <rect class="zone" x="250" y="14" width="220" height="176" rx="18" fill="none" stroke="#9aa6ba" stroke-opacity=".5" stroke-dasharray="7 6" stroke-width="1.6"/>
+  <text x="360" y="40" text-anchor="middle" class="vl small">us-east-1a · the only zone</text>
+  <g class="" color="#34d399"><rect class="nb" x="40" y="70" width="80" height="60" rx="16" fill="#34d3991a" stroke="#34d399" stroke-opacity=".7" stroke-width="1.6"/><use href="#i-user" class="use-i" x="63.0" y="83.0" width="34" height="34"/></g><text x="80.0" y="154" text-anchor="middle" class="vl">Users</text>
+  <g class="ec2"><g class="" color="#6aa8ff"><rect class="nb" x="300" y="62" width="120" height="76" rx="16" fill="#6aa8ff1a" stroke="#6aa8ff" stroke-opacity=".7" stroke-width="1.6"/><use href="#i-box" class="use-i" x="343.0" y="83.0" width="34" height="34"/></g><text x="360.0" y="162" text-anchor="middle" class="vl">EC2 · public IP</text></g>
+  <g class="" color="#f87171"><rect class="nb" x="560" y="70" width="80" height="60" rx="16" fill="#f871711a" stroke="#f87171" stroke-opacity=".7" stroke-width="1.6"/><use href="#i-search" class="use-i" x="583.0" y="83.0" width="34" height="34"/></g><text x="600.0" y="154" text-anchor="middle" class="vl">Scanner</text>
+  <rect class="ec2off" x="296" y="58" width="128" height="110" rx="16" fill="#070b15" fill-opacity=".72"/><text class="down" x="360" y="178" text-anchor="middle">ZONE DOWN</text>
+  <circle class="d-ok" cx="120" cy="100" r="8" fill="#34d399"/>
+  <g class="d-fail"><circle cx="120" cy="100" r="8" fill="#f87171"/></g>
+  <text class="gone" x="205" y="88" text-anchor="middle">✕ site gone</text>
+  <circle class="d-scan" cx="560" cy="100" r="7" fill="#f87171"/>
+  <text x="490" y="88" text-anchor="middle" class="vl small red">:22 · :3306</text>
+</svg></div></div>
+    <div class="card c2 r"><div class="ic red"><svg><use href="#i-eye-off"/></svg></div>
       <h3>Blind to web attacks</h3>
-      <p>Security groups only check IPs and ports. Port 80 must stay open, so SQL injection and XSS passed straight through to the app.</p></div>
-    <div class="card r"><div class="ic red"><svg><use href="#i-db"/></svg></div>
+      <p>Security groups only check IPs and ports. Port 80 must stay open, so SQL injection and XSS passed straight through to the app.</p>
+      <div class="viz"><svg viewBox="0 0 680 230" class="vz z2">
+  <path d="M110 100 H540" class="vline"/>
+  <g class="" color="#9aa6ba"><rect class="nb" x="30" y="70" width="80" height="60" rx="16" fill="#9aa6ba1a" stroke="#9aa6ba" stroke-opacity=".7" stroke-width="1.6"/><use href="#i-globe" class="use-i" x="53.0" y="83.0" width="34" height="34"/></g><text x="70.0" y="154" text-anchor="middle" class="vl">Internet</text>
+  <g class="gate"><rect x="290" y="30" width="76" height="140" rx="14" fill="#141c30" stroke="#6aa8ff" stroke-opacity=".7" stroke-width="1.6"/>
+    <text x="328" y="58" text-anchor="middle" class="vl small">SG</text><text x="328" y="106" text-anchor="middle" class="port">:80</text>
+    <text class="allow" x="328" y="150" text-anchor="middle">✓ OK</text></g>
+  <text x="328" y="196" text-anchor="middle" class="vl small">Security group · IP + port only</text>
+  <g class="app"><g class="" color="#34d399"><rect class="nb" x="540" y="70" width="100" height="60" rx="16" fill="#34d3991a" stroke="#34d399" stroke-opacity=".7" stroke-width="1.6"/><use href="#i-box" class="use-i" x="573.0" y="83.0" width="34" height="34"/></g><text x="590.0" y="154" text-anchor="middle" class="vl">App</text></g>
+  <g class="pk pk-ok"><rect x="-38" y="-15" width="76" height="30" rx="9" fill="#0f2a22" stroke="#34d399"/><text x="0" y="5" text-anchor="middle" class="pkt" fill="#34d399">GET /</text></g>
+  <g class="pk pk-bad"><rect x="-62" y="-15" width="124" height="30" rx="9" fill="#2a1216" stroke="#f87171"/><text x="0" y="5" text-anchor="middle" class="pkt" fill="#f87171">' OR 1=1 --</text></g>
+  <text class="hit" x="590" y="40" text-anchor="middle">✕ SQLi reached the app</text>
+</svg></div></div>
+    <div class="card c3 r"><div class="ic red"><svg><use href="#i-db"/></svg></div>
       <h3>Database could reach the internet</h3>
-      <p>The RDS database had a NAT route out, an open path for stolen data to leave. Managed databases don&rsquo;t need it.</p></div>
+      <p>The RDS database had a NAT route out, an open path for stolen data to leave. Managed databases don&rsquo;t need it.</p>
+      <div class="viz"><svg viewBox="0 0 680 230" class="vz z3">
+  <rect x="14" y="14" width="470" height="196" rx="18" fill="none" stroke="#9aa6ba" stroke-opacity=".45" stroke-dasharray="7 6" stroke-width="1.6"/>
+  <text x="34" y="40" class="vl small" text-anchor="start">VPC</text>
+  <rect x="40" y="56" width="200" height="130" rx="14" fill="rgba(167,139,250,.06)" stroke="#a78bfa" stroke-opacity=".35"/>
+  <text x="140" y="78" text-anchor="middle" class="vl small">private subnet</text>
+  <path d="M190 128 H560" class="vline red dashmv"/>
+  <g class="" color="#a78bfa"><rect class="nb" x="90" y="98" width="100" height="60" rx="16" fill="#a78bfa1a" stroke="#a78bfa" stroke-opacity=".7" stroke-width="1.6"/><use href="#i-db" class="use-i" x="123.0" y="111.0" width="34" height="34"/></g><text x="140.0" y="182" text-anchor="middle" class="vl">RDS · MySQL</text>
+  <g class="" color="#fbbf24"><rect class="nb" x="330" y="98" width="90" height="60" rx="16" fill="#fbbf241a" stroke="#fbbf24" stroke-opacity=".7" stroke-width="1.6"/><use href="#i-route" class="use-i" x="358.0" y="111.0" width="34" height="34"/></g><text x="375.0" y="182" text-anchor="middle" class="vl">NAT gateway</text>
+  <g class="" color="#f87171"><rect class="nb" x="560" y="98" width="90" height="60" rx="16" fill="#f871711a" stroke="#f87171" stroke-opacity=".7" stroke-width="1.6"/><use href="#i-globe" class="use-i" x="588.0" y="111.0" width="34" height="34"/></g><text x="605.0" y="182" text-anchor="middle" class="vl">Internet</text>
+  <text x="262" y="100" text-anchor="middle" class="vl small red">route 0.0.0.0/0</text>
+  <g class="row r1"><rect x="-14" y="-10" width="28" height="20" rx="4" fill="#f87171"/><path d="M-8 -3 H8 M-8 3 H8" stroke="#2a1216" stroke-width="2"/></g>
+  <g class="row r2"><rect x="-14" y="-10" width="28" height="20" rx="4" fill="#f87171"/><path d="M-8 -3 H8 M-8 3 H8" stroke="#2a1216" stroke-width="2"/></g>
+  <g class="row r3"><rect x="-14" y="-10" width="28" height="20" rx="4" fill="#f87171"/><path d="M-8 -3 H8 M-8 3 H8" stroke="#2a1216" stroke-width="2"/></g>
+  <text x="605" y="70" text-anchor="middle" class="leak">✕ data leaves</text>
+</svg></div></div>
   </div>
 </section>
 
@@ -482,7 +618,7 @@
 </section>
 
 <!-- ======================= 5 · ARCHITECTURE ======================= -->
-<section class="slide" data-title="Architecture" data-steps="3" data-step="0">
+<section class="slide arch" data-title="Architecture" data-steps="3" data-step="0">
   <div class="kicker r">The system today</div>
   <h2 class="r">Three tiers, two zones, defended at every layer</h2>
   <div class="r fill">
@@ -666,6 +802,12 @@
       <div class="pt r"><div class="ic violet"><svg><use href="#i-lock"/></svg></div><div><h3>Locked-down pods</h3><p>Pods run as <b>non-root</b>, in private subnets across <b>2 zones</b>, and a <b>NetworkPolicy</b> limits who can talk to them.</p></div></div>
     </div>
     <div class="panel r">
+      <div class="lbflow">
+        <div class="lb"><svg class="i"><use href="#i-split" class="use-i"/></svg>Load balancer</div>
+        <div class="bus"></div>
+        <div class="track ta"><i></i><i></i><i class="x"></i><i class="x"></i></div>
+        <div class="track tb"><i></i><i></i></div>
+      </div>
       <div class="podsim">
         <div class="pod"><div class="pname">pod A</div><div class="az">zone a</div>
           <div class="lbls"><span class="l1">● Running</span></div><div class="restarts">restarts: 0</div></div>
@@ -692,7 +834,9 @@
       </div>
     </div>
     <div class="panel r">
-      <div class="loop-steps">
+      <div class="wafc"><div class="ic"><svg><use href="#i-shield"/></svg></div><span>Live WAF rules</span>
+        <div class="cnt"><b class="n3">3 / 3</b><b class="n2">2 / 3</b></div></div>
+      <div class="loop-steps"><span class="orb"></span>
         <div class="ls first" style="--s:0"><div class="ic red"><svg><use href="#i-trash"/></svg></div><div><b>SQLi rule deleted</b><span>wafv2:UpdateWebACL on de-project-web-acl</span></div><em>0 s</em></div>
         <div class="ls" style="--s:1"><div class="ic"><svg><use href="#i-scroll"/></svg></div><div><b>CloudTrail records it</b><span>the audit log of every AWS API call</span></div><em>detect</em></div>
         <div class="ls" style="--s:2"><div class="ic"><svg><use href="#i-route"/></svg></div><div><b>EventBridge matches it</b><span>rule: source aws.wafv2 &middot; UpdateWebACL</span></div><em>route</em></div>
@@ -717,6 +861,16 @@
       </div>
     </div>
     <div class="panel r">
+      <svg viewBox="0 0 640 170" class="vz chaos">
+        <path d="M90 32 L280 78 H540" class="vline"/><path d="M90 124 L280 78" class="vline red"/>
+        <g color="#34d399"><rect class="nb" x="20" y="6" width="70" height="52" rx="14" fill="#34d3991a" stroke="#34d399" stroke-opacity=".7" stroke-width="1.6"/><use href="#i-user" class="use-i" x="40.0" y="17.0" width="30" height="30"/></g><text x="55.0" y="78" text-anchor="middle" class="vl small">Users</text>
+        <g color="#f87171"><rect class="nb" x="20" y="98" width="70" height="52" rx="14" fill="#f871711a" stroke="#f87171" stroke-opacity=".7" stroke-width="1.6"/><use href="#i-target" class="use-i" x="40.0" y="109.0" width="30" height="30"/></g><text x="55.0" y="170" text-anchor="middle" class="vl small">Attackers</text>
+        <g color="#6aa8ff"><rect class="nb" x="280" y="52" width="80" height="52" rx="14" fill="#6aa8ff1a" stroke="#6aa8ff" stroke-opacity=".7" stroke-width="1.6"/><use href="#i-shield" class="use-i" x="305.0" y="63.0" width="30" height="30"/></g><text x="320.0" y="124" text-anchor="middle" class="vl small">WAF blocks</text>
+        <g class="pods"><g color="#34d399"><rect class="nb" x="540" y="52" width="84" height="52" rx="14" fill="#34d3991a" stroke="#34d399" stroke-opacity=".7" stroke-width="1.6"/><use href="#i-container" class="use-i" x="567.0" y="63.0" width="30" height="30"/></g><text x="582.0" y="124" text-anchor="middle" class="vl small">2 pods</text></g>
+        <text class="crash" x="582" y="40" text-anchor="middle">⚡ pod crash</text>
+        <circle class="g g1" r="7" fill="#34d399"/><circle class="g g2" r="7" fill="#34d399"/><circle class="g g3" r="7" fill="#34d399"/>
+        <circle class="b b1" r="7" fill="#f87171"/><circle class="b b2" r="7" fill="#f87171"/>
+      </svg>
       <div class="metrics">
         <div class="metric"><div class="mk">Availability</div><div class="mv" style="color:var(--ok)">% normal OK</div><div class="md">Did real users still get the page during the crash?</div></div>
         <div class="metric"><div class="mk">WAF block rate</div><div class="mv" style="color:var(--bad)">% attacks stopped</div><div class="md">Did the edge keep blocking under load?</div></div>
