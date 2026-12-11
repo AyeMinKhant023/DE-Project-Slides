@@ -172,6 +172,19 @@
   .act .ph { position: absolute; top: 22px; right: 20px; }
 
   /* ---------- live divider ---------- */
+  .thanks { gap: 18px; }
+  .mark { display: flex; align-items: center; gap: 22px; filter: drop-shadow(0 8px 24px rgba(0,0,0,.6)); }
+  .mark-text { display: flex; flex-direction: column; align-items: flex-start; font-weight: 900; font-size: 44px; line-height: 1.02; letter-spacing: -1.5px; color: #f1f5fb; text-align: left; }
+  .mark-grad { background: linear-gradient(90deg, #38E1FF, #2EF2A0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .tech-rows { display: flex; flex-direction: column; gap: 12px; margin-top: 6px; }
+  .tech-row { display: flex; align-items: flex-start; justify-content: center; gap: 12px; }
+  .tech-label { width: 52px; padding-top: 16px; font: 700 12px/1 ui-monospace, Menlo, monospace; letter-spacing: 2px; color: var(--muted); text-align: right; text-transform: uppercase; }
+  .tech { width: 86px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .tech .tile { width: 54px; height: 54px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line-2); display: flex; align-items: center; justify-content: center; }
+  .tech .tile img { width: 34px; height: 34px; object-fit: contain; }
+  .tech .tile.light { background: #eef2f8; }
+  .tech .tile.wide img { width: 46px; height: 22px; }
+  .tech small { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
   .live-wrap { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 26px; }
   .pulse { width: 30px; height: 30px; border-radius: 50%; background: var(--bad); box-shadow: 0 0 0 0 rgba(248,113,113,.6); animation: pulse 1.6s infinite; }
   @keyframes pulse { 70% { box-shadow: 0 0 0 36px rgba(248,113,113,0); } 100% { box-shadow: 0 0 0 0 rgba(248,113,113,0); } }
@@ -836,16 +849,47 @@
 
 <!-- ======================= 16 · THANK YOU ======================= -->
 <section class="slide" data-title="Thank you">
-  <div class="live-wrap">
-    <div class="ic green r" style="width:84px;height:84px;border-radius:24px"><svg style="width:44px;height:44px"><use href="#i-shield"/></svg></div>
-    <h1 class="r" style="font-size:110px">Thank you</h1>
-    <p class="lead r">Questions &amp; discussion</p>
-    <div class="links-strip r" style="justify-content:center">
+  <div class="live-wrap thanks">
+    <div class="mark r">
+      <svg width="96" height="96" viewBox="0 0 120 120" aria-hidden="true">
+        <defs><linearGradient id="mark-g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#38E1FF"/><stop offset="100%" stop-color="#9B7CFF"/></linearGradient></defs>
+        <path d="M60 8 L104 25 V58 C104 86 84 105 60 114 C36 105 16 86 16 58 V25 Z" fill="rgba(5,8,22,0.85)" stroke="url(#mark-g)" stroke-width="4.5"/>
+        <path d="M42 61 L55 75 L81 45" fill="none" stroke="#2EF2A0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="mark-text"><span>Automated Cloud</span><span class="mark-grad">Security</span></div>
+    </div>
+    <h1 class="r" style="font-size:96px;margin-top:4px">Thank you</h1>
+    <p class="lead r" style="margin-top:-12px">Questions &amp; discussion</p>
+    <div class="tech-rows r">
+      <div class="tech-row"><span class="tech-label">AWS</span>
+        <div class="tech"><span class="tile"><img src="logos/aws-cloud-logo.svg" alt="AWS"></span><small>AWS</small></div>
+        <div class="tech"><span class="tile"><img src="logos/aws-waf.svg" alt="WAF"></span><small>WAF</small></div>
+        <div class="tech"><span class="tile"><img src="logos/aws-elb.svg" alt="ALB"></span><small>ALB</small></div>
+        <div class="tech"><span class="tile"><img src="logos/aws-eks.svg" alt="EKS"></span><small>EKS</small></div>
+        <div class="tech"><span class="tile"><img src="logos/aws-rds.svg" alt="RDS"></span><small>RDS</small></div>
+        <div class="tech"><span class="tile"><img src="logos/aws-kms.svg" alt="KMS"></span><small>KMS</small></div>
+        <div class="tech"><span class="tile"><img src="logos/aws-cloudtrail.svg" alt="CloudTrail"></span><small>CloudTrail</small></div>
+        <div class="tech"><span class="tile"><img src="logos/aws-eventbridge.svg" alt="EventBridge"></span><small>EventBridge</small></div>
+        <div class="tech"><span class="tile"><img src="logos/aws-lambda.svg" alt="Lambda"></span><small>Lambda</small></div>
+      </div>
+      <div class="tech-row"><span class="tech-label">Tools</span>
+        <div class="tech"><span class="tile"><img src="logos/terraform.svg" alt="Terraform"></span><small>Terraform</small></div>
+        <div class="tech"><span class="tile"><img src="logos/kubernetes.svg" alt="Kubernetes"></span><small>Kubernetes</small></div>
+        <div class="tech"><span class="tile"><img src="logos/docker.svg" alt="Docker"></span><small>Docker</small></div>
+        <div class="tech"><span class="tile"><img src="logos/githubactions.svg" alt="GitHub Actions"></span><small>GitHub Actions</small></div>
+        <div class="tech"><span class="tile light wide"><img src="logos/checkov.png" alt="Checkov"></span><small>Checkov</small></div>
+        <div class="tech"><span class="tile light"><img src="logos/trivy.svg" alt="Trivy"></span><small>Trivy</small></div>
+        <div class="tech"><span class="tile"><img src="logos/python.svg" alt="Python"></span><small>Python</small></div>
+        <div class="tech"><span class="tile"><img src="logos/flask.svg" alt="Flask"></span><small>Flask</small></div>
+        <div class="tech"><span class="tile"><img src="logos/mysql.svg" alt="MySQL"></span><small>MySQL</small></div>
+      </div>
+    </div>
+    <div class="links-strip r" style="justify-content:center;margin-top:0">
       <a class="chip" href="https://github.com/AyeMinKhant023/DE-Project-Automated-Cloud-Security"><b style="background:var(--accent)"></b>Infrastructure (Terraform)</a>
       <a class="chip" href="https://github.com/AyeMinKhant023/DE-Project-App"><b style="background:var(--ok)"></b>App (EKS)</a>
       <a class="chip" href="https://github.com/AyeMinKhant023/DE-Project-Attack"><b style="background:var(--bad)"></b>Command Center &amp; attack harness</a>
     </div>
-    <p class="muted r" style="font-size:19px;margin-top:6px">Aye Min Khant &middot; 6630613023 &middot; Prince of Songkla University, Phuket Campus</p>
+    <p class="muted r" style="font-size:18px;margin:0">Aye Min Khant &middot; 6630613023 &middot; Prince of Songkla University, Phuket Campus</p>
   </div>
 </section>
 
